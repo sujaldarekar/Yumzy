@@ -3,31 +3,30 @@ services:
     name: yumzy-backend
     env: node
     plan: free
-    root: backend
-    buildCommand: npm install
+    rootDir: backend
+    buildCommand: npm ci
     startCommand: npm start
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: "3000"
       - key: JWT_SECRET
-        value: "CHANGE_ME"
+        sync: false
       - key: MONGO_URI
-        value: "CHANGE_ME"
+        sync: false
       - key: IMAGEKIT_PUBLIC_KEY
-        value: "CHANGE_ME"
+        sync: false
       - key: IMAGEKIT_PRIVATE_KEY
-        value: "CHANGE_ME"
+        sync: false
       - key: IMAGEKIT_URL_ENDPOINT
-        value: "CHANGE_ME"
+        sync: false
       - key: CORS_ORIGINS
-        value: "https://your-frontend.onrender.com"
+        value: https://yumzy-frontend-2nto.onrender.com
   - type: static
     name: yumzy-frontend
     env: static
-    buildCommand: cd frontend && npm install && npm run build
-    publishDir: frontend/dist
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
     routes:
       - type: rewrite
         source: /*
@@ -39,4 +38,4 @@ services:
             value: "no-cache"
     envVars:
       - key: VITE_API_URL
-        value: https://your-backend.onrender.com
+        value: https://yumzy-backend-ec98.onrender.com

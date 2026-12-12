@@ -57,6 +57,31 @@ yumzy/
 - MongoDB (local or cloud instance)
 - ImageKit account (for media hosting)
 
+### Windows PowerShell Quick Start
+
+From the project root, create local environment files:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+Copy-Item frontend\.env.example frontend\.env
+```
+
+Set `MONGO_URI`, `JWT_SECRET`, and the ImageKit values in `backend\.env`. Then open two terminals:
+
+```powershell
+Set-Location backend
+npm ci
+npm run dev
+```
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+The API will be available at `http://localhost:3000` and the frontend at `http://localhost:5173`.
+
 ### Backend Setup
 
 1. Navigate to the backend directory:

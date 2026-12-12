@@ -10,6 +10,13 @@ This guide covers deploying both frontend and backend of the Yumzy application.
 
 ## Backend Deployment
 
+### Existing Render Services
+
+- Frontend: https://yumzy-frontend-2nto.onrender.com
+- Backend: https://yumzy-backend-ec98.onrender.com
+
+The Render Blueprint in `render.yaml` configures these URLs, the correct frontend/backend root directories, and CORS. Sync the Blueprint in Render after pushing changes. Set `JWT_SECRET`, `MONGO_URI`, and the three ImageKit variables in the Render dashboard; the Blueprint intentionally does not store these secrets.
+
 ### Option 1: Railway (Recommended)
 
 Railway provides easy deployment with automatic MongoDB and environment variable management.
