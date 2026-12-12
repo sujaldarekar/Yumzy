@@ -2,16 +2,18 @@ const foodPartnerModel = require("../models/foodPartnerModel");
 const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 
-async function authFoodPartnerMiddleware(req, res, next) {
-  // First try cookie, then try Authorization header
-  let token = req.cookies.partnerToken;
-  
-  if (!token && req.headers.authorization) {
-    const authHeader = req.headers.authorization;
-    if (authHeader.startsWith('Bearer ')) {
-      token = authHeader.substring(7); // Remove "Bearer " prefix
-    }
+function getToken(req, cookieName) {
+  let token = req.cookies?.[cookieName];
+
+  if (!token && req.headers.authorization?.startsWith("Bearer ")) {
+    token = req.headers.authorization.substring(7);
   }
+
+  return token;
+}
+
+async function authFoodPartnerMiddleware(req, res, next) {
+  const token = getToken(req, "partnerToken");
 
   if (!token) {
     return res.status(401).json({ message: "Unauthorized access" });
@@ -32,16 +34,8 @@ async function authFoodPartnerMiddleware(req, res, next) {
   }
 }
 
-async function authUserMiddleware(req , res, next) {
-    // First try cookie, then try Authorization header
-    let token = req.cookies.userToken;
-    
-    if (!token && req.headers.authorization) {
-      const authHeader = req.headers.authorization;
-      if (authHeader.startsWith('Bearer ')) {
-        token = authHeader.substring(7); // Remove "Bearer " prefix
-      }
-    }
+async function authUserMiddleware(req, res, next) {
+    const token = getToken(req, "userToken");
 
     if (!token) {
         return res.status(401).json({ message: "Unauthorized access" });
@@ -62,6 +56,27 @@ async function authUserMiddleware(req , res, next) {
     }
 }
 
-module.exports = { authFoodPartnerMiddleware, 
-                  authUserMiddleware  
+async function optionalAuthUserMiddleware(req, res, next) {
+  const token = getToken(req, "userToken");
+  if (!token) return next();
+
+  let decoded;
+  try {
+    decoded = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return next();
+  }
+
+  try {
+    req.user = await userModel.findById(decoded.id) || undefined;
+    next();
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  authFoodPartnerMiddleware,
+  authUserMiddleware,
+  optionalAuthUserMiddleware
 };

@@ -24,15 +24,6 @@ const VideoFeed = () => {
                     storeLink: '#'
                 }));
 
-                // If only 1 video, repeat it so scrolling works
-                if (formattedVideos.length === 1) {
-                    formattedVideos = [
-                        ...formattedVideos,
-                        { ...formattedVideos[0], id: formattedVideos[0].id + '_copy1' },
-                        { ...formattedVideos[0], id: formattedVideos[0].id + '_copy2' }
-                    ];
-                }
-
                 setVideos(formattedVideos);
                 setLoading(false);
             } catch (err) {

@@ -1,6 +1,10 @@
 const express = require("express");
 const foodController = require("../controllers/food.controller");
-const { authFoodPartnerMiddleware, authUserMiddleware } = require("../middlewares/auth.middleware");
+const {
+  authFoodPartnerMiddleware,
+  authUserMiddleware,
+  optionalAuthUserMiddleware
+} = require("../middlewares/auth.middleware");
 const multer = require("multer");
 
 const router = express.Router();
@@ -22,13 +26,7 @@ router.get("/my-food", authFoodPartnerMiddleware, foodController.getMyFood);
 router.get("/", foodController.getAllFood);
 router.get("/partner/:id", foodController.getPartnerStore);
 
-// Optional auth - works for both logged in and logged out users
-router.get("/:id/like-status", (req, res, next) => {
-  authUserMiddleware(req, res, (err) => {
-    // Continue even if auth fails
-    next();
-  });
-}, foodController.getLikeStatus);
+router.get("/:id/like-status", optionalAuthUserMiddleware, foodController.getLikeStatus);
 
 router.get("/:id", foodController.getFoodById);
 
