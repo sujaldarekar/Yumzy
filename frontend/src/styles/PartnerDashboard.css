@@ -269,11 +269,28 @@
 
 .empty-state {
   text-align: center;
-  padding: 100px 20px;
-  color: #555;
+  padding: 2rem 1.5rem;
+  color: #cbd5e1;
   background: #1a1a1a;
   border-radius: 20px;
-  border: 1px dashed #333;
+  border: 1px dashed #3f3f46;
+}
+
+.orders-empty-state {
+  display: grid;
+  min-height: 140px;
+  align-content: center;
+  gap: 0.5rem;
+}
+
+.orders-empty-title {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.orders-empty-state p:last-child {
+  color: #a1a1aa;
 }
 
 .empty-state i {

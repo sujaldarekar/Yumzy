@@ -111,8 +111,9 @@ const PartnerDashboard = () => {
                     {error && <div className="error-message">{error}</div>}
                     
                     {orders.length === 0 ? (
-                        <div className="empty-state">
-                            <p>No orders found yet. Keep up the great work!</p>
+                        <div className="empty-state orders-empty-state" role="status">
+                            <p className="orders-empty-title">No active orders yet</p>
+                            <p>Customer orders will appear here when they place an order.</p>
                         </div>
                     ) : (
                         <div className="orders-grid">
